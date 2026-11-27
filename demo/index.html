@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>traceview demo</title>
+    <style>
+      :root { --page: #ffffff; --ink: #1c1e21; --soft: #6b7280; --line: #e4e6eb; --field: #ffffff; --hi: #4f46e5; color-scheme: light; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) { --page: #0d1117; --ink: #e6edf3; --soft: #8b949e; --line: #2d333b; --field: #161b22; --hi: #6e7bff; color-scheme: dark; }
+      }
+      :root[data-theme="dark"] { --page: #0d1117; --ink: #e6edf3; --soft: #8b949e; --line: #2d333b; --field: #161b22; --hi: #6e7bff; color-scheme: dark; }
+      html, body { margin: 0; height: 100%; background: var(--page); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      #app { display: flex; flex-direction: column; height: 100%; }
+      header { padding: 8px 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+      header b { font-size: 15px; }
+      header a { color: var(--hi); }
+      select, button, input[type=file] { font: inherit; font-size: 13px; color: var(--ink); }
+      select, button { background: var(--field); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+      button:hover, select:hover { border-color: var(--hi); }
+      :focus-visible { outline: 2px solid var(--hi); outline-offset: 1px; }
+      .grow { flex: 1 1 auto; }
+      .samples { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+      small { color: var(--soft); font-size: 12px; }
+      #viewer { flex: 1 1 auto; min-height: 0; position: relative; }
+      #drop { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--soft); font-size: 15px; text-align: center; padding: 24px; }
+      body.dragging #viewer { outline: 3px dashed var(--hi); outline-offset: -8px; }
+      footer { display: flex; gap: 8px; align-items: center; padding: 4px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--soft); }
+      footer input[type=range] { width: min(240px, 40vw); }
+      #status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      label { display: inline-flex; gap: 4px; align-items: center; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <b>traceview</b>
+        <label>Open <input id="file" type="file" /></label>
+        <span class="samples" id="samples"><small>Try a sample:</small></span>
+        <span class="grow"></span>
+        <label><small>Theme</small>
+          <select id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        </label>
+        <label><small>Language</small> <select id="lang"></select></label>
+        <a href="https://github.com/hikashop-nicolas/traceview">GitHub</a>
+      </header>
+      <div id="viewer"><div id="drop">Drop a trace or a profile here, or pick a sample.<br />Everything stays in your browser.</div></div>
+      <footer>
+        <span id="status" class="grow"></span>
+        <input id="zoom" type="range" min="0" max="1000" value="0" disabled aria-label="Zoom" />
+        <span id="zoomText"></span>
+      </footer>
+    </div>
+    <script type="module" src="./demo.ts"></script>
+  </body>
+</html>
