@@ -57,8 +57,7 @@ function ensureStyles(): void {
     .tv-pf-btn:hover { border-color:var(--tvc-accent); }
     .tv-pf-btn:disabled { opacity:.5; cursor:default; }
     .tv-pf-count { color:var(--tvc-muted); font-variant-numeric:tabular-nums; }
-    .tv-pf-help { color:var(--tvc-muted); font-size:12px; flex:1 1 100%; }
-    @media (max-width: 600px) { .tv-pf-help { display:none; } .tv-pf td.bar, .tv-pf th.bar { display:none; } .tv-pf td.wrap { min-width:160px; } .tv-pf-panel { padding:8px 10px 16px; } }
+    @media (max-width: 600px) { .tv-pf td.bar, .tv-pf th.bar { display:none; } .tv-pf td.wrap { min-width:160px; } .tv-pf-panel { padding:8px 10px 16px; } }
     .tv-pf table { border-collapse:collapse; font:12px/1.4 ui-monospace, monospace; }
     .tv-pf th, .tv-pf td { border-bottom:1px solid var(--tvc-border); padding:3px 10px 3px 0; text-align:left;
       vertical-align:top; }
@@ -78,6 +77,7 @@ function ensureStyles(): void {
     .tv-pf-facts dd { margin:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
     .tv-pf-details { flex:0 0 auto; max-height:30%; overflow:auto; padding:6px 12px; border-top:1px solid var(--tvc-border);
       background:var(--tvc-chrome); font-size:12px; }
+    .tv-pf-details[hidden] { display:none; }
     .tv-pf-details .tv-pf-facts { margin:0; }
     .tv-pf-flows { display:flex; flex-wrap:wrap; gap:4px 6px; margin:4px 0 0; }
     .tv-pf-flows button { font:inherit; padding:2px 8px; border:1px solid var(--tvc-border); border-radius:6px; background:var(--tvc-surface);
@@ -288,12 +288,12 @@ export class TraceView {
     rows.classList.add("rows");
     const expand = button(t("trace.expandAll"), () => this.timeline?.setAllCollapsed(false));
     const collapse = button(t("trace.collapseAll"), () => this.timeline?.setAllCollapsed(true));
-    const help = el("div", "tv-pf-help", t("trace.timelineHelp"));
-    tools.append(search, prev, next, count, inLogs, rows, expand, collapse, help);
+    tools.append(search, prev, next, count, inLogs, rows, expand, collapse);
     const host = el("div");
     host.style.cssText = "flex:1 1 auto;min-height:0;display:flex;position:relative";
-    const details = el("div", "tv-pf-details", t("trace.selectHint"));
+    const details = el("div", "tv-pf-details");
     details.setAttribute("aria-live", "polite");
+    details.hidden = true;
     panel.append(tools, host, details);
     const tl = new Timeline(
       host,
@@ -378,10 +378,8 @@ export class TraceView {
 
   private details(box: HTMLElement, model: TraceModel, sel: TimelineSelection | null): void {
     box.textContent = "";
-    if (!sel) {
-      box.textContent = t("trace.selectHint");
-      return;
-    }
+    box.hidden = !sel;
+    if (!sel) return;
     const dl = el("dl", "tv-pf-facts");
     const fact = (k: string, v: string | undefined) => {
       if (v) dl.append(el("dt", "", k), el("dd", "", v));
