@@ -57,7 +57,6 @@ function ensureStyles(): void {
     .tv-prof-tools input[type=search] { flex:1 1 160px; }
     .tv-prof-tools label.check { display:inline-flex; gap:6px; align-items:center; white-space:nowrap; cursor:pointer; }
     .tv-prof-count { color:var(--tvc-muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
-    .tv-prof-help { color:var(--tvc-muted); font-size:12px; flex:1 1 100%; }
     .tv-prof-tab:focus-visible, .tv-prof-btn:focus-visible, .tv-fg-canvas:focus-visible, .tv-prof-strip canvas:focus-visible,
       .tv-prof tr[tabindex]:focus-visible, .tv-prof th button:focus-visible, .tv-prof-tools label.check:focus-within {
       outline:2px solid var(--tvc-accent); outline-offset:-2px; }
@@ -101,7 +100,6 @@ function ensureStyles(): void {
     .tv-prof [hidden] { display:none !important; }
     .tv-prof-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
     @media (max-width: 600px) {
-      .tv-prof-help { display:none; }
       .tv-prof td.mod, .tv-prof th.mod, .tv-prof .pct2 { display:none; }
       .tv-prof td.fn { min-width:140px; }
       .tv-prof-panel { padding:0 8px 16px; }
@@ -453,9 +451,7 @@ export class ProfileView {
     const count = el("span", "tv-prof-count");
     count.setAttribute("aria-live", "polite");
     this.countEl = count;
-    const help = el("div", "tv-prof-help", t("profile.flameHelp"));
-    help.dataset.for = "flame";
-    tools.append(cs, inv, search, count, help);
+    tools.append(cs, inv, search, count);
     return tools;
   }
 
@@ -557,8 +553,6 @@ export class ProfileView {
     this.enableZoom(tab === "flame");
     if (this.colorSel) this.colorSel.hidden = tab !== "flame";
     if (this.invertBox) this.invertBox.hidden = tab === "functions" || tab === "markers";
-    const help = this.root?.querySelector<HTMLElement>(".tv-prof-help");
-    if (help) help.hidden = tab !== "flame";
     this.showLegend();
     this.afterShow?.();
     this.renderTab();

@@ -212,7 +212,6 @@ const de: Dict = {
     describeSelf: "selbst {value} ({percent})",
     focusHint: "Zeigen Sie auf einen Frame oder wechseln Sie mit den Pfeiltasten, um seine Zeit zu sehen.",
     flameAria: "Flame Graph. Pfeiltasten wechseln zwischen Frames, Eingabe zoomt hinein, Escape zoomt heraus, Pos1 zeigt alles.",
-    flameHelp: "Klicken Sie auf einen Frame zum Hineinzoomen, auf einen darunter oder Escape zum Herauszoomen. Strg+Mausrad oder Fingerzoom zum Zoomen, Ziehen zum Verschieben.",
     strip: "Samples über die Zeit. Darüber ziehen wählt einen Zeitbereich, die Pfeiltasten verschieben ihn, ein Klick oder Escape hebt ihn auf.",
     stripAll: "Ganzes Profil",
     range: "{from} bis {to} ({dur})",

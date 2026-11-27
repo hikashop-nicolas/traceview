@@ -210,7 +210,6 @@ const zh: Dict = {
     describeSelf: "自身 {value}（{percent}）",
     focusHint: "指向一个帧，或用方向键在帧之间移动，即可查看其耗时。",
     flameAria: "火焰图。方向键在帧之间移动，Enter 放大，Escape 缩小，Home 显示全部。",
-    flameHelp: "点击帧可放大，点击其下方的帧或按 Escape 可缩小。Ctrl+滚轮或双指捏合可缩放，拖动可平移。",
     strip: "随时间分布的样本。拖动可选择时间范围，方向键移动范围，点击或按 Escape 可清除。",
     stripAll: "整个性能剖析",
     range: "{from} 至 {to}（{dur}）",

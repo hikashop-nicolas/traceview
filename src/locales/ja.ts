@@ -210,7 +210,6 @@ const ja: Dict = {
     describeSelf: "自己 {value} ({percent})",
     focusHint: "フレームにポインタを合わせるか、矢印キーでフレームを移動すると時間が表示されます。",
     flameAria: "フレームグラフ。矢印キーでフレームを移動、Enter で拡大、Escape で縮小、Home で全体を表示します。",
-    flameHelp: "フレームをクリックすると拡大、その下のフレームをクリックするか Escape で縮小します。Ctrl+ホイールかピンチで拡大縮小、ドラッグで移動します。",
     strip: "時間ごとのサンプル。ドラッグで時間範囲を選び、矢印キーで範囲を動かし、クリックか Escape で解除します。",
     stripAll: "プロファイル全体",
     range: "{from} から {to} ({dur})",

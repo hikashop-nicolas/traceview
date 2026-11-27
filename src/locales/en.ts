@@ -212,7 +212,6 @@ const en: Dict = {
     describeSelf: "self {value} ({percent})",
     focusHint: "Point at a frame, or move between frames with the arrow keys, to see its time.",
     flameAria: "Flame graph. Arrow keys move between frames, Enter zooms in, Escape zooms out, Home shows everything.",
-    flameHelp: "Click a frame to zoom in, click one below it or press Escape to zoom out. Ctrl+wheel or pinch to zoom, drag to pan.",
     strip: "Samples over time. Drag across it to pick a time range, the arrow keys move the range, a click or Escape clears it.",
     stripAll: "Whole profile",
     range: "{from} to {to} ({dur})",

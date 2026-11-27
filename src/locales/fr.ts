@@ -212,7 +212,6 @@ const fr: Dict = {
     describeSelf: "propre {value} ({percent})",
     focusHint: "Pointez un cadre, ou passez de l'un à l'autre avec les flèches, pour voir son temps.",
     flameAria: "Flame graph. Les flèches passent d'un cadre à l'autre, Entrée zoome, Échap dézoome, Début montre tout.",
-    flameHelp: "Cliquez sur un cadre pour zoomer, sur un cadre en dessous ou Échap pour dézoomer. Ctrl+molette ou pincement pour zoomer, glisser pour déplacer.",
     strip: "Échantillons dans le temps. Glissez dessus pour choisir une plage, les flèches la déplacent, un clic ou Échap l'efface.",
     stripAll: "Tout le profil",
     range: "{from} à {to} ({dur})",

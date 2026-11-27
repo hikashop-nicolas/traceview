@@ -212,7 +212,6 @@ const it: Dict = {
     describeSelf: "proprio {value} ({percent})",
     focusHint: "Puntate un riquadro, o spostatevi tra i riquadri con le frecce, per vederne il tempo.",
     flameAria: "Flame graph. Le frecce passano da un riquadro all'altro, Invio ingrandisce, Esc riduce, Home mostra tutto.",
-    flameHelp: "Fate clic su un riquadro per ingrandire, su uno sotto o premete Esc per ridurre. Ctrl+rotellina o pizzico per lo zoom, trascinate per spostare.",
     strip: "Campioni nel tempo. Trascinate per scegliere un intervallo, le frecce lo spostano, un clic o Esc lo annulla.",
     stripAll: "Intero profilo",
     range: "da {from} a {to} ({dur})",

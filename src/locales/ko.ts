@@ -210,7 +210,6 @@ const ko: Dict = {
     describeSelf: "자체 {value} ({percent})",
     focusHint: "프레임을 가리키거나 화살표 키로 프레임 사이를 이동하면 시간이 표시됩니다.",
     flameAria: "플레임 그래프. 화살표 키로 프레임 사이를 이동하고, Enter로 확대, Escape로 축소, Home으로 전체를 봅니다.",
-    flameHelp: "프레임을 클릭하면 확대, 그 아래 프레임을 클릭하거나 Escape를 누르면 축소합니다. Ctrl+휠이나 핀치로 확대/축소, 드래그로 이동합니다.",
     strip: "시간에 따른 샘플. 드래그해 시간 범위를 고르고, 화살표 키로 범위를 옮기며, 클릭이나 Escape로 해제합니다.",
     stripAll: "프로필 전체",
     range: "{from}부터 {to}까지 ({dur})",

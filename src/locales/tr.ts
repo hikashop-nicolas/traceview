@@ -212,7 +212,6 @@ const tr: Dict = {
     describeSelf: "kendi {value} ({percent})",
     focusHint: "Süresini görmek için bir çerçevenin üzerine gelin ya da ok tuşlarıyla çerçeveler arasında gezinin.",
     flameAria: "Alev grafiği. Ok tuşları çerçeveler arasında gezinir, Enter yakınlaştırır, Escape uzaklaştırır, Home tümünü gösterir.",
-    flameHelp: "Yakınlaştırmak için bir çerçeveye, uzaklaştırmak için altındakine tıklayın ya da Escape'e basın. Yakınlaştırmak için Ctrl+tekerlek veya iki parmak, kaydırmak için sürükleyin.",
     strip: "Zamana göre örnekler. Bir zaman aralığı seçmek için üzerinde sürükleyin, ok tuşları aralığı kaydırır, bir tıklama ya da Escape temizler.",
     stripAll: "Tüm profil",
     range: "{from} - {to} ({dur})",

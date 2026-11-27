@@ -212,7 +212,6 @@ const pt: Dict = {
     describeSelf: "próprio {value} ({percent})",
     focusHint: "Aponte para um quadro, ou mova-se entre quadros com as setas, para ver o seu tempo.",
     flameAria: "Flame graph. As setas passam de um quadro a outro, Enter amplia, Esc reduz, Home mostra tudo.",
-    flameHelp: "Clique num quadro para ampliar, num quadro abaixo ou em Esc para reduzir. Ctrl+roda ou pinça para o zoom, arraste para mover.",
     strip: "Amostras ao longo do tempo. Arraste sobre ela para escolher um intervalo, as setas o movem, um clique ou Esc o limpa.",
     stripAll: "Perfil inteiro",
     range: "{from} a {to} ({dur})",

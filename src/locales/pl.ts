@@ -216,7 +216,6 @@ const pl: Dict = {
     describeSelf: "własny {value} ({percent})",
     focusHint: "Wskaż ramkę lub przechodź między ramkami strzałkami, aby zobaczyć jej czas.",
     flameAria: "Wykres płomieniowy. Strzałki przechodzą między ramkami, Enter przybliża, Escape oddala, Home pokazuje wszystko.",
-    flameHelp: "Kliknij ramkę, aby przybliżyć, ramkę pod nią lub Escape, aby oddalić. Ctrl+kółko lub uszczypnięcie, aby powiększyć, przeciągnij, aby przesunąć.",
     strip: "Próbki w czasie. Przeciągnij po pasku, aby wybrać zakres, strzałki go przesuwają, kliknięcie lub Escape go czyści.",
     stripAll: "Cały profil",
     range: "od {from} do {to} ({dur})",

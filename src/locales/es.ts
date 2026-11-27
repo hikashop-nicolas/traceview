@@ -212,7 +212,6 @@ const es: Dict = {
     describeSelf: "propio {value} ({percent})",
     focusHint: "Señale un marco, o muévase entre marcos con las flechas, para ver su tiempo.",
     flameAria: "Flame graph. Las flechas pasan de un marco a otro, Intro amplía, Escape reduce, Inicio lo muestra todo.",
-    flameHelp: "Haga clic en un marco para ampliar, en uno de debajo o pulse Escape para reducir. Ctrl+rueda o pellizcar para hacer zoom, arrastrar para desplazar.",
     strip: "Muestras en el tiempo. Arrastre sobre ella para elegir un intervalo, las flechas lo mueven, un clic o Escape lo borra.",
     stripAll: "Todo el perfil",
     range: "{from} a {to} ({dur})",
