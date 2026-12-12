@@ -19,6 +19,20 @@ const REGISTRY: Record<string, () => Promise<{ default: Dict }>> = {
   pl: () => import("./locales/pl.js"),
   ko: () => import("./locales/ko.js"),
   tr: () => import("./locales/tr.js"),
+  nl: () => import("./locales/nl.js"),
+  sv: () => import("./locales/sv.js"),
+  nb: () => import("./locales/nb.js"),
+  da: () => import("./locales/da.js"),
+  uk: () => import("./locales/uk.js"),
+  cs: () => import("./locales/cs.js"),
+  sk: () => import("./locales/sk.js"),
+  bg: () => import("./locales/bg.js"),
+  sr: () => import("./locales/sr.js"),
+  hr: () => import("./locales/hr.js"),
+  he: () => import("./locales/he.js"),
+  ar: () => import("./locales/ar.js"),
+  fa: () => import("./locales/fa.js"),
+  "zh-TW": () => import("./locales/zh-TW.js"),
 };
 
 /** The languages the viewers are translated into. */
@@ -35,7 +49,7 @@ export const getLocale = (): string => activeCode;
 export function pickLocale(tag?: string): string {
   const tags = tag ? [tag] : (typeof navigator !== "undefined" && navigator.languages) || ["en"];
   for (const t of tags) {
-    const base = t.toLowerCase().split("-")[0]!;
+    const base = localeOf(t);
     if (REGISTRY[base]) return base;
   }
   return "en";
@@ -79,4 +93,13 @@ export function t(key: string, params?: Params): string {
     return typeof other === "string" ? interpolate(other, params) : key;
   }
   return interpolate(node, params);
+}
+
+/** Dictionary code for a language tag: zh-TW/HK/MO/Hant is Traditional Chinese, no/nn Bokmål, iw Hebrew. */
+function localeOf(tag: string): string {
+  const parts = tag.toLowerCase().split("-");
+  const base = parts[0]!;
+  if (base === "zh" && parts.some((p) => p === "tw" || p === "hk" || p === "mo" || p === "hant")) return "zh-TW";
+  if (base === "no" || base === "nn") return "nb";
+  return base === "iw" ? "he" : base;
 }

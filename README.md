@@ -80,7 +80,7 @@ API. A slider that feels right is exponential:
 `setZoom(Math.pow(z.max, sliderValue / steps))`.
 
 The interface ships English, French, German, Spanish, Portuguese, Russian, Chinese, Japanese,
-Italian, Polish, Korean and Turkish.
+Italian, Polish, Korean, Turkish, Dutch, Swedish, Norwegian Bokmål, Danish, Ukrainian, Czech, Slovak, Bulgarian, Serbian, Croatian, Hebrew, Arabic, Persian and Traditional Chinese.
 
 ### Theming
 
