@@ -29,6 +29,7 @@ const REGISTRY: Record<string, () => Promise<{ default: Dict }>> = {
   bg: () => import("./locales/bg.js"),
   sr: () => import("./locales/sr.js"),
   hr: () => import("./locales/hr.js"),
+  hu: () => import("./locales/hu.js"),
   he: () => import("./locales/he.js"),
   ar: () => import("./locales/ar.js"),
   fa: () => import("./locales/fa.js"),
