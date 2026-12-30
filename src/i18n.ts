@@ -30,6 +30,11 @@ const REGISTRY: Record<string, () => Promise<{ default: Dict }>> = {
   sr: () => import("./locales/sr.js"),
   hr: () => import("./locales/hr.js"),
   hu: () => import("./locales/hu.js"),
+  ro: () => import("./locales/ro.js"),
+  el: () => import("./locales/el.js"),
+  fi: () => import("./locales/fi.js"),
+  vi: () => import("./locales/vi.js"),
+  id: () => import("./locales/id.js"),
   he: () => import("./locales/he.js"),
   ar: () => import("./locales/ar.js"),
   fa: () => import("./locales/fa.js"),
@@ -102,5 +107,6 @@ function localeOf(tag: string): string {
   const base = parts[0]!;
   if (base === "zh" && parts.some((p) => p === "tw" || p === "hk" || p === "mo" || p === "hant")) return "zh-TW";
   if (base === "no" || base === "nn") return "nb";
+  if (base === "in") return "id";
   return base === "iw" ? "he" : base;
 }
